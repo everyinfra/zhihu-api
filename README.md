@@ -4,7 +4,7 @@
 
 ## English
 
-This repo reads public Zhihu data with Python or curl. You can search content by keyword, read an answer or article with its comments, and look up an author's profile and articles. You need one EveryInfra API key. You do not need a Zhihu account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 5 capabilities cost $0.56 to $0.79 per 1,000 calls. Failed calls and empty results are not charged. The EveryInfra Zhihu API has 17 capabilities; 16 are available now. All are listed on the platform page: <https://everyinfra.com/en/zhihu-api?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api>
+This repo reads public Zhihu data with Python or curl. You can search content by keyword, read an answer or article with its comments, and look up an author's profile and articles. You need one EveryInfra API key. You do not need a Zhihu account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 5 capabilities cost $0.56 to $0.79 per 1,000 calls. Failed calls and empty results are not charged. The EveryInfra Zhihu API has 17 capabilities; 16 are available now. All are listed on the platform page: <https://everyinfra.com/en/zhihu-api?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api&utm_content=en_intro>
 
 ### Quick start
 
@@ -24,7 +24,7 @@ python main.py articles "<profile url>" --out articles.csv
 - For `user` and `articles`, pass the author's profile link from the `author_url` field of a `search` result.
 - In this test run, `user` returned only the answer count and the article count.
 - Without `--out`, the command prints the first 3 rows as JSON. With `--out`, it saves a .csv or .json file. The CSV has a BOM, so Excel opens it without garbled text.
-- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api#quickstart>
+- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api&utm_content=en_quickstart#quickstart>
 
 ### curl
 
@@ -62,7 +62,7 @@ Cursor and other clients that read `mcp.json` ([examples/mcp.json](examples/mcp.
 }
 ```
 
-Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api>
+Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api&utm_content=en_mcp>
 
 ### Price
 
@@ -75,8 +75,8 @@ Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a U
 | `user_articles` | $0.56 |
 
 - Billing is per call, about $0.00056 to $0.00079 each. Failed calls, empty results, parameter errors, and authentication failures are not charged.
-- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api>
-- Prices for the other 11 available Zhihu capabilities are on the platform page: <https://everyinfra.com/en/zhihu-api?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api>
+- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api&utm_content=en_pricing>
+- Prices for the other 11 available Zhihu capabilities are on the platform page: <https://everyinfra.com/en/zhihu-api?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api&utm_content=en_pricing>
 
 ### Fields
 
@@ -104,7 +104,7 @@ These are the fields that the 5 capabilities returned in our test. Each meaning 
 | `collect_count` | Saves or favorites. null means not disclosed, not 0. |
 | `author_verification_label` | Verification description of the author, such as a profession or institution. |
 
-All parameters and fields: <https://everyinfra.com/en/zhihu-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api>
+All parameters and fields: <https://everyinfra.com/en/zhihu-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api&utm_content=en_fields_search>
 
 #### `content_detail` (content detail)
 
@@ -128,7 +128,7 @@ All parameters and fields: <https://everyinfra.com/en/zhihu-api/search?utm_sourc
 | `author_verified` | Whether the author is verified. |
 | `author_verification_label` | Verification description of the author, such as a profession or institution. |
 
-All parameters and fields: <https://everyinfra.com/en/zhihu-api/content_detail?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api>
+All parameters and fields: <https://everyinfra.com/en/zhihu-api/content_detail?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api&utm_content=en_fields_content_detail>
 
 #### `content_comments` (content comments)
 
@@ -144,7 +144,7 @@ All parameters and fields: <https://everyinfra.com/en/zhihu-api/content_detail?u
 | `author_avatar_url` | Author avatar URL; on comment results, the commenter's avatar. |
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 
-All parameters and fields: <https://everyinfra.com/en/zhihu-api/content_comments?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api>
+All parameters and fields: <https://everyinfra.com/en/zhihu-api/content_comments?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api&utm_content=en_fields_content_comments>
 
 #### `profile` (profile or object details)
 
@@ -154,7 +154,7 @@ All parameters and fields: <https://everyinfra.com/en/zhihu-api/content_comments
 | `article_count` | Number of articles. |
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 
-All parameters and fields: <https://everyinfra.com/en/zhihu-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api>
+All parameters and fields: <https://everyinfra.com/en/zhihu-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api&utm_content=en_fields_profile>
 
 #### `user_articles` (user articles)
 
@@ -178,7 +178,7 @@ All parameters and fields: <https://everyinfra.com/en/zhihu-api/profile?utm_sour
 | `author_verified` | Whether the author is verified. |
 | `author_verification_label` | Verification description of the author, such as a profession or institution. |
 
-All parameters and fields: <https://everyinfra.com/en/zhihu-api/user_articles?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api>
+All parameters and fields: <https://everyinfra.com/en/zhihu-api/user_articles?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api&utm_content=en_fields_user_articles>
 
 ### FAQ
 
@@ -188,11 +188,11 @@ No. Send the `Authorization: Bearer` header with your API key. The request body 
 
 **How much does it cost? Are failed calls charged? Is there a free allowance?**
 
-Billing is per call, from $0.56 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api>
+Billing is per call, from $0.56 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api&utm_content=en_faq>
 
 **Can I connect the Zhihu API to Claude or Cursor?**
 
-Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api>.
+Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api&utm_content=en_faq>.
 
 **What legal points apply when I use Zhihu data?**
 
@@ -219,7 +219,7 @@ The EveryInfra Zhihu API has 17 capabilities; 16 are available now:
 - topic search
 - ebook search
 
-Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/zhihu-api?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api>
+Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/zhihu-api?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api&utm_content=en_faq>
 
 ### Tested
 
@@ -235,7 +235,7 @@ Before release, we ran the 5 commands in Quick start against the live API with t
 
 ## 中文
 
-本仓库用 Python 或 curl 读知乎公开数据：按关键词搜内容，读回答或文章的详情和评论，查作者主页和他写的文章。只需一把 EveryInfra API Key，不用知乎账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 5 个能力每千次 $0.56 到 $0.79，失败和空结果不收费。知乎共 17 个能力，其中 16 个现在可用：<https://everyinfra.com/zhihu-api?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api>
+本仓库用 Python 或 curl 读知乎公开数据：按关键词搜内容，读回答或文章的详情和评论，查作者主页和他写的文章。只需一把 EveryInfra API Key，不用知乎账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 5 个能力每千次 $0.56 到 $0.79，失败和空结果不收费。知乎共 17 个能力，其中 16 个现在可用：<https://everyinfra.com/zhihu-api?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api&utm_content=zh_intro>
 
 ### 快速开始
 
@@ -255,7 +255,7 @@ python main.py articles "<作者主页链接>" --out articles.csv
 - `user` 和 `articles` 传作者主页链接，用 `search` 结果里的 `author_url`。
 - 这次实测 `user` 只返回了回答数和文章数。
 - 不加 `--out` 时打印前 3 条 JSON；加 `--out` 存成 .csv 或 .json。CSV 带 BOM，Excel 直接打开不乱码。
-- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api#quickstart>
+- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api&utm_content=zh_quickstart#quickstart>
 
 ### 用 curl 调
 
@@ -293,7 +293,7 @@ Cursor 等读 `mcp.json` 的客户端（[examples/mcp.json](examples/mcp.json)�
 }
 ```
 
-Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api>
+Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api&utm_content=zh_mcp>
 
 ### 价格
 
@@ -306,8 +306,8 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | 用户文章 | `user_articles` | $0.56 |
 
 - 按调用次数计费，每次约 $0.00056 到 $0.00079；失败、空结果、参数错误和鉴权失败都不收费。
-- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api>
-- 知乎其他 11 个可用能力的单价见平台页 <https://everyinfra.com/zhihu-api?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api>
+- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api&utm_content=zh_pricing>
+- 知乎其他 11 个可用能力的单价见平台页 <https://everyinfra.com/zhihu-api?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api&utm_content=zh_pricing>
 
 ### 返回字段
 
@@ -335,7 +335,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `collect_count` | 收藏数。 |
 | `author_verification_label` | 认证说明。 |
 
-完整参数和字段：<https://everyinfra.com/zhihu-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api>
+完整参数和字段：<https://everyinfra.com/zhihu-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api&utm_content=zh_fields_search>
 
 #### `content_detail`（内容详情）
 
@@ -359,7 +359,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `author_verified` | 作者是否认证。 |
 | `author_verification_label` | 认证说明。 |
 
-完整参数和字段：<https://everyinfra.com/zhihu-api/content_detail?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api>
+完整参数和字段：<https://everyinfra.com/zhihu-api/content_detail?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api&utm_content=zh_fields_content_detail>
 
 #### `content_comments`（内容评论）
 
@@ -375,7 +375,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `author_avatar_url` | 作者头像链接；评论类结果里是评论者的头像。 |
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 
-完整参数和字段：<https://everyinfra.com/zhihu-api/content_comments?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api>
+完整参数和字段：<https://everyinfra.com/zhihu-api/content_comments?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api&utm_content=zh_fields_content_comments>
 
 #### `profile`（主页或对象详情）
 
@@ -385,7 +385,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `article_count` | 文章数：profile、user_search 是这个账号的文章总数；column_search 是这个专栏收录的文章数。 |
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 
-完整参数和字段：<https://everyinfra.com/zhihu-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api>
+完整参数和字段：<https://everyinfra.com/zhihu-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api&utm_content=zh_fields_profile>
 
 #### `user_articles`（用户文章）
 
@@ -409,7 +409,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `author_verified` | 作者是否认证。 |
 | `author_verification_label` | 认证说明。 |
 
-完整参数和字段：<https://everyinfra.com/zhihu-api/user_articles?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api>
+完整参数和字段：<https://everyinfra.com/zhihu-api/user_articles?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api&utm_content=zh_fields_user_articles>
 
 ### 常见问题
 
@@ -419,11 +419,11 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 **怎么收费？失败了收不收钱？有免费额度吗？**
 
-按调用次数计费，每千次 $0.56 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api>
+按调用次数计费，每千次 $0.56 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api&utm_content=zh_faq>
 
 **能把知乎接口接进 Claude、Cursor 吗？**
 
-能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api>。
+能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api&utm_content=zh_faq>。
 
 **用知乎数据要注意哪些合规问题？**
 
@@ -431,7 +431,7 @@ EveryInfra 服务条款要求你自行确保数据用法符合适用法律和相
 
 **可以拿到知乎的哪些数据？**
 
-知乎有 17 个能力，其中 16 个现在可用：关键词搜索、内容详情、内容评论、评论回复、主页或对象详情、用户文章、热榜、问题下的回答、用户回答、用户想法、账号搜索、专栏搜索、学术论文搜索、盐选搜索、话题搜索、电子书搜索。每个能力的参数和返回字段见平台页 <https://everyinfra.com/zhihu-api?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api>
+知乎有 17 个能力，其中 16 个现在可用：关键词搜索、内容详情、内容评论、评论回复、主页或对象详情、用户文章、热榜、问题下的回答、用户回答、用户想法、账号搜索、专栏搜索、学术论文搜索、盐选搜索、话题搜索、电子书搜索。每个能力的参数和返回字段见平台页 <https://everyinfra.com/zhihu-api?utm_source=github&utm_medium=example_repo&utm_campaign=zhihu-api&utm_content=zh_faq>
 
 ### 实测记录
 
